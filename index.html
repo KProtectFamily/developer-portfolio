@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leo's personal software development portfolio: KProtect for Windows, browser extensions and Android development.">
+  <meta name="color-scheme" content="light">
+  <title>Leo — Software Development</title>
+  <style>
+    :root {
+      --paper:#f7f8f3; --white:#fff; --ink:#192f27; --muted:#52665c;
+      --green:#245b46; --mint:#e5eee6; --line:#d4dfd4; --gold:#a46b2d;
+      --dark:#1e3e32;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:24px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--green); text-underline-offset:4px; }
+    a:hover { color:#133d2e; }
+    :focus-visible { outline:3px solid #a46b2d; outline-offset:4px; }
+    button { font:inherit; cursor:pointer; }
+    [hidden] { display:none !important; }
+    .wrap { max-width:1100px; margin:auto; padding-inline:28px; }
+    header { border-bottom:1px solid var(--line); background:var(--paper); }
+    .bar { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding-block:14px; }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font-weight:750; }
+    .monogram { background:var(--green); border-radius:11px; color:white; display:grid; place-items:center; width:38px; height:38px; font-family:ui-monospace,monospace; font-size:17px; }
+    .navigation { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .navigation a { font-size:.9rem; font-weight:600; text-decoration:none; color:var(--muted); }
+    .language { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--white); }
+    .language button { border:0; min-width:44px; padding:6px 11px; background:transparent; color:var(--muted); font-size:.85rem; font-weight:700; }
+    .language button[aria-pressed=true] { color:white; background:var(--green); }
+    .hero { display:grid; grid-template-columns:1.55fr 1fr; gap:42px; align-items:center; padding-block:72px 64px; }
+    .intro { font-size:1.13rem; max-width:660px; color:var(--muted); margin:0 0 26px; }
+    .overline { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.8rem; color:var(--green); font-weight:700; text-transform:uppercase; letter-spacing:.075em; margin:0 0 13px; }
+    h1 { font-size:clamp(2.6rem,6.2vw,4.6rem); line-height:1.025; letter-spacing:-.055em; margin:0 0 22px; font-weight:730; }
+    h2 { font-size:clamp(1.7rem,3vw,2.25rem); letter-spacing:-.025em; line-height:1.2; margin:0 0 13px; }
+    h3 { font-size:1.2rem; line-height:1.35; margin:0 0 9px; }
+    p { margin:0 0 12px; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 19px; border:1px solid var(--green); border-radius:8px; text-decoration:none; font-weight:650; }
+    .btn.main { background:var(--green); color:#fff; }
+    .btn.main:hover { background:#173f30; }
+    .btn.secondary:hover { background:var(--mint); }
+    .stack { background:var(--dark); border-radius:16px; padding:28px; color:#f4faf4; }
+    .stack .overline { color:#bbd8c6; }
+    .stack h2 { font-size:1.35rem; letter-spacing:-.01em; }
+    .stack dl { margin:14px 0 0; }
+    .stack dl div { display:grid; grid-template-columns:1fr 1.1fr; gap:12px; padding:12px 0; border-top:1px solid #496459; }
+    .stack dt { color:#c6d6cc; font-size:.86rem; }
+    .stack dd { margin:0; font-size:.9rem; font-weight:650; }
+    section + section { margin-top:42px; }
+    .section-head { margin-bottom:22px; }
+    .section-head p { color:var(--muted); max-width:760px; }
+    .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .project { padding:24px; border-radius:13px; border:1px solid var(--line); background:var(--white); display:flex; flex-direction:column; }
+    .project p { color:var(--muted); font-size:.96rem; }
+    .project .status { margin-bottom:15px; color:var(--green); font-family:ui-monospace,Consolas,monospace; font-size:.76rem; font-weight:700; }
+    .project ul { color:var(--muted); margin:4px 0 19px; padding-left:19px; font-size:.9rem; }
+    .project li { margin-bottom:4px; }
+    .project a { margin-top:auto; font-size:.91rem; font-weight:700; }
+    .notes { display:grid; grid-template-columns:1fr 1fr; gap:18px 30px; }
+    .note { border-top:2px solid var(--line); padding-top:17px; }
+    .note p { color:var(--muted); }
+    .about { display:grid; grid-template-columns:1fr 1.5fr; gap:28px; background:var(--mint); border-radius:14px; padding:32px; }
+    .about p { color:var(--muted); }
+    .about a { font-weight:650; }
+    main { padding-bottom:64px; }
+    footer { border-top:1px solid var(--line); padding:22px 0; font-size:.85rem; color:var(--muted); }
+    .footer-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media(max-width:850px) {
+      .hero { grid-template-columns:1fr; gap:28px; padding-block:48px; }
+      .projects { grid-template-columns:1fr; }
+      .project { padding:22px; }
+    }
+    @media(max-width:580px) {
+      .wrap { padding-inline:18px; }
+      .navigation { gap:12px; }
+      .bar { gap:10px; align-items:flex-start; }
+      .navigation a { font-size:.83rem; }
+      .hero { padding-block:40px; }
+      .notes,.about { grid-template-columns:1fr; }
+      .about { padding:22px; gap:8px; }
+      .stack { padding:22px; }
+      .stack dl div { grid-template-columns:1fr 1.2fr; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="monogram" aria-hidden="true">L.</span><span>Leo</span></a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#projects"><span data-lang="en">Projects</span><span data-lang="de" lang="de" hidden>Projekte</span></a>
+        <a href="#development"><span data-lang="en">Development</span><span data-lang="de" lang="de" hidden>Entwicklung</span></a>
+        <a href="#about"><span data-lang="en">About</span><span data-lang="de" lang="de" hidden>Über mich</span></a>
+        <div class="language" aria-label="Language">
+          <button type="button" lang="en" data-switch="en" aria-pressed="true" aria-label="English">EN</button>
+          <button type="button" lang="de" data-switch="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <div data-lang="en">
+          <p class="overline">Personal developer portfolio</p>
+          <h1>Software with a purpose.</h1>
+          <p class="intro">Hi, I'm Leo. I develop KProtect, a free family protection software project, in my spare time. I enjoy building practical applications that are easy to use, respectful of privacy and considerate of device resources.</p>
+        </div>
+        <div data-lang="de" lang="de" hidden>
+          <p class="overline">Mein Entwicklerportfolio</p>
+          <h1>Software mit Sinn.</h1>
+          <p class="intro">Hallo, ich bin Leo. In meiner Freizeit entwickle ich KProtect, ein kostenloses Familienschutzprogramm. Ich möchte praktische Anwendungen gestalten, die einfach zu bedienen sind, die Privatsphäre respektieren und Geräte möglichst wenig belasten.</p>
+        </div>
+        <div class="links">
+          <a class="btn main" href="#projects"><span data-lang="en">Explore my projects</span><span data-lang="de" lang="de" hidden>Meine Projekte ansehen</span></a>
+          <a class="btn secondary" href="https://github.com/KProtectFamily">GitHub</a>
+        </div>
+      </div>
+      <aside class="stack">
+        <p class="overline"><span data-lang="en">My tools</span><span data-lang="de" lang="de" hidden>Meine Werkzeuge</span></p>
+        <h2><span data-lang="en">Technology I work with</span><span data-lang="de" lang="de" hidden>Technologien, mit denen ich arbeite</span></h2>
+        <dl>
+          <div><dt>Desktop</dt><dd>C# · .NET · WPF</dd></div>
+          <div><dt><span data-lang="en">Browser integration</span><span data-lang="de" lang="de" hidden>Browser-Anbindung</span></dt><dd>JavaScript · WebExtensions</dd></div>
+          <div><dt>Mobile</dt><dd>.NET MAUI · Android</dd></div>
+          <div><dt><span data-lang="en">Distribution</span><span data-lang="de" lang="de" hidden>Verteilung</span></dt><dd>WiX · MSI · GitHub</dd></div>
+        </dl>
+      </aside>
+    </section>
+    <section id="projects">
+      <div class="section-head">
+        <div data-lang="en"><h2>What I'm building</h2><p>My work covers desktop development, browser extensions and mobile experiments for the KProtect family project.</p></div>
+        <div data-lang="de" lang="de" hidden><h2>Woran ich arbeite</h2><p>Mein Projekt KProtect verbindet Desktop-Entwicklung, Browser-Erweiterungen und erste Schritte auf mobilen Geräten.</p></div>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <p class="status"><span data-lang="en">WINDOWS · ACTIVE DEVELOPMENT</span><span data-lang="de" lang="de" hidden>WINDOWS · IN ENTWICKLUNG</span></p>
+          <h3>KProtect Desktop</h3>
+          <div data-lang="en"><p>A Windows application designed to help families manage unwanted websites, short-form video content and internet usage.</p><ul><li>C# and WPF interface</li><li>Local protection settings and family key</li><li>Windows installer and release testing</li></ul></div>
+          <div data-lang="de" lang="de" hidden><p>Eine Windows-Anwendung, die Familien beim Umgang mit unerwünschten Webseiten, Kurzvideos und Internetnutzung unterstützt.</p><ul><li>Oberfläche mit C# und WPF</li><li>Lokale Schutzeinstellungen und Familienschlüssel</li><li>Windows-Installer und Release-Tests</li></ul></div>
+          <a href="https://kprotectfamily.github.io/"><span data-lang="en">Project website &rarr;</span><span data-lang="de" lang="de" hidden>Projektwebseite &rarr;</span></a>
+        </article>
+        <article class="project">
+          <p class="status"><span data-lang="en">WEBEXTENSIONS · ACTIVE DEVELOPMENT</span><span data-lang="de" lang="de" hidden>WEBEXTENSIONS · IN ENTWICKLUNG</span></p>
+          <h3>KProtect Browser</h3>
+          <div data-lang="en"><p>Browser extensions that communicate with the desktop application and help apply family protection rules in supported browsers.</p><ul><li>JavaScript content scripts</li><li>Native messaging and domain rules</li><li>Compatibility and performance testing</li></ul></div>
+          <div data-lang="de" lang="de" hidden><p>Browser-Erweiterungen, die mit der Desktop-Anwendung zusammenarbeiten und Schutzregeln in unterstützten Browsern anwenden.</p><ul><li>JavaScript-Content-Scripts</li><li>Native Messaging und Domain-Regeln</li><li>Kompatibilitäts- und Leistungstests</li></ul></div>
+          <a href="https://github.com/KProtectFamily/KProtect-Updates"><span data-lang="en">Public update repository &rarr;</span><span data-lang="de" lang="de" hidden>Öffentliches Update-Repository &rarr;</span></a>
+        </article>
+        <article class="project">
+          <p class="status"><span data-lang="en">ANDROID · PROTOTYPE</span><span data-lang="de" lang="de" hidden>ANDROID · PROTOTYP</span></p>
+          <h3>KProtect Mobile</h3>
+          <div data-lang="en"><p>An early Android application built with .NET MAUI. I'm exploring how to bring selected family protection ideas to mobile devices.</p><ul><li>Android device testing</li><li>Privacy-conscious design goals</li><li>Battery-efficient operation as a priority</li></ul></div>
+          <div data-lang="de" lang="de" hidden><p>Ein früher Android-Prototyp auf Basis von .NET MAUI. Ich untersuche, wie sich ausgewählte Familienschutz-Ideen auf Mobilgeräte übertragen lassen.</p><ul><li>Tests auf Android-Geräten</li><li>Datenschutz als Entwicklungsziel</li><li>Akkuschonender Betrieb als Priorität</li></ul></div>
+          <a href="https://github.com/KProtectFamily"><span data-lang="en">My GitHub profile &rarr;</span><span data-lang="de" lang="de" hidden>Mein GitHub-Profil &rarr;</span></a>
+        </article>
+      </div>
+    </section>
+    <section id="development">
+      <div class="section-head">
+        <div data-lang="en"><h2>Development notes</h2><p>Some of the technical decisions and challenges I'm working on.</p></div>
+        <div data-lang="de" lang="de" hidden><h2>Einblicke in die Entwicklung</h2><p>Einige technische Entscheidungen und Herausforderungen, an denen ich arbeite.</p></div>
+      </div>
+      <div class="notes">
+        <article class="note">
+          <div data-lang="en"><h3>Browser performance</h3><p>I work on separating browser communication from protection rule evaluation and caching domain lookups to reduce repeated processing. Testing across browsers helps uncover differences in their behaviour.</p></div>
+          <div data-lang="de" lang="de" hidden><h3>Browser-Leistung</h3><p>Ich trenne Browser-Kommunikation und Regelauswertung und nutze einen Cache für Domain-Abfragen, um wiederholte Verarbeitung zu reduzieren. Tests in verschiedenen Browsern helfen mir, Verhaltensunterschiede zu erkennen.</p></div>
+        </article>
+        <article class="note">
+          <div data-lang="en"><h3>Local data and privacy</h3><p>My goal is to keep family settings and protection information local wherever possible. I am working on encrypted local records, limited Google permissions for optional email features, and clear consent before connecting an account.</p></div>
+          <div data-lang="de" lang="de" hidden><h3>Lokale Daten und Datenschutz</h3><p>Mein Ziel ist es, Familiendaten und Schutzinformationen möglichst lokal zu halten. Ich arbeite an verschlüsselten lokalen Protokollen, minimalen Google-Berechtigungen für optionale E-Mail-Funktionen und einer klaren Zustimmung vor der Kontoverbindung.</p></div>
+        </article>
+        <article class="note">
+          <div data-lang="en"><h3>Responsive desktop interfaces</h3><p>I use WPF layout controls to adapt the interface to different window sizes and screen resolutions. I test how navigation, text and illustrations behave together rather than relying on one fixed screen size.</p></div>
+          <div data-lang="de" lang="de" hidden><h3>Flexible Desktop-Oberflächen</h3><p>Mit WPF-Layout-Elementen passe ich die Oberfläche an verschiedene Fenstergrößen und Bildschirmauflösungen an. Ich teste Navigation, Texte und Illustrationen gemeinsam, statt mich nur auf eine feste Auflösung zu verlassen.</p></div>
+        </article>
+        <article class="note">
+          <div data-lang="en"><h3>Builds and testing</h3><p>I use Visual Studio to develop and build the application, WiX for the Windows installer and GitHub for public release files. I test installation packages before sharing them with other testers.</p></div>
+          <div data-lang="de" lang="de" hidden><h3>Builds und Tests</h3><p>Ich verwende Visual Studio für Entwicklung und Build, WiX für den Windows-Installer und GitHub für öffentliche Release-Dateien. Installationspakete teste ich, bevor ich sie an andere Tester weitergebe.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="about">
+      <div>
+        <p class="overline"><span data-lang="en">About me</span><span data-lang="de" lang="de" hidden>Über mich</span></p>
+        <h2><span data-lang="en">Learning by building.</span><span data-lang="de" lang="de" hidden>Durch Entwickeln lernen.</span></h2>
+      </div>
+      <div data-lang="en">
+        <p>I'm an independent hobby developer. KProtect started from a desire to help families establish healthier digital habits. It is a non-commercial project, and this portfolio is my personal place to document what I'm building and learning.</p>
+        <p>My focus is practical software development, continuous testing and keeping things understandable for the people who use my applications.</p>
+        <a href="https://github.com/KProtectFamily">Find me on GitHub &rarr;</a>
+      </div>
+      <div data-lang="de" lang="de" hidden>
+        <p>Ich bin Hobbyentwickler. KProtect entstand aus dem Wunsch, Familien bei einem gesünderen Umgang mit digitalen Medien zu unterstützen. Es ist ein nicht kommerzielles Projekt. In diesem Portfolio dokumentiere ich, woran ich arbeite und was ich dabei lerne.</p>
+        <p>Mir sind praktische Softwareentwicklung, kontinuierliche Tests und eine verständliche Bedienung wichtig.</p>
+        <a href="https://github.com/KProtectFamily">Mein GitHub-Profil &rarr;</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>Leo · <span data-lang="en">Personal software development portfolio</span><span data-lang="de" lang="de" hidden>Persönliches Entwicklerportfolio</span></span>
+      <span><span data-lang="en">Non-commercial · No advertising</span><span data-lang="de" lang="de" hidden>Nicht kommerziell · Werbefrei</span></span>
+    </div>
+  </footer>
+  <script>
+    const switchLanguage = (lang) => {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach(node => {
+        node.hidden = node.dataset.lang !== lang;
+      });
+      document.querySelectorAll("[data-switch]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.switch === lang));
+      });
+      document.querySelector("nav").setAttribute("aria-label", lang === "de" ? "Hauptnavigation" : "Main navigation");
+      document.querySelector(".language").setAttribute("aria-label", lang === "de" ? "Sprache" : "Language");
+      document.title = lang === "de" ? "Leo — Softwareentwicklung" : "Leo — Software Development";
+    };
+    document.querySelectorAll("[data-switch]").forEach(button => {
+      button.addEventListener("click", () => switchLanguage(button.dataset.switch));
+    });
+  </script>
+</body>
+</html>
